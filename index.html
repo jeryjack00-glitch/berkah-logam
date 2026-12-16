@@ -1,0 +1,1233 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BERKAH LOGAM — Bengkel Las & Spesialis Tralis Besi Berkualitas</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        gold: {
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#D4AF37',
+                            700: '#B48811',
+                        },
+                        dark: {
+                            950: '#09090B',
+                            900: '#111114',
+                            800: '#18181B',
+                            700: '#27272A',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-dark-950 text-zinc-100 font-sans antialiased selection:bg-gold-500 selection:text-dark-950 overflow-x-hidden">
+
+    <!-- Notifikasi Toast Custom (Pengganti alert()) -->
+    <div id="toast-container" class="fixed top-5 right-5 z-[100] flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Navigasi Utama -->
+    <header class="sticky top-0 z-50 bg-dark-950/90 backdrop-blur-md border-b border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16 sm:h-20">
+                <!-- Logo Brand -->
+                <a href="#beranda" class="flex items-center gap-3 group">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-gradient-to-br from-gold-400 via-gold-600 to-amber-700 flex items-center justify-center text-dark-950 shadow-lg shadow-gold-600/20 group-hover:scale-105 transition-transform">
+                        <i data-lucide="home" class="w-6 h-6 stroke-[2.5]"></i>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-white font-extrabold text-base sm:text-lg tracking-tight">BERKAH</span>
+                            <span class="bg-gradient-to-r from-gold-300 via-gold-500 to-amber-500 bg-clip-text text-transparent font-black text-base sm:text-lg tracking-tight">LOGAM</span>
+                        </div>
+                        <p class="text-[11px] sm:text-xs text-zinc-400 leading-none">Bengkel Las & Spesialis Tralis</p>
+                    </div>
+                </a>
+
+                <!-- Menu Desktop -->
+                <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-zinc-300">
+                    <a href="#beranda" class="hover:text-gold-400 transition-colors">Beranda</a>
+                    <a href="#layanan" class="hover:text-gold-400 transition-colors">Layanan Kami</a>
+                    <a href="#portofolio" class="hover:text-gold-400 transition-colors">Hasil Kerja</a>
+                    <a href="#keunggulan" class="hover:text-gold-400 transition-colors">Keunggulan</a>
+                    <a href="#konsultasi" class="hover:text-gold-400 transition-colors">Estimasi & Pesan</a>
+                </nav>
+
+                <!-- Tombol CTA Desktop & Mobile Menu Toggle -->
+                <div class="flex items-center gap-2 sm:gap-3">
+                    <a href="https://wa.me/6282179905372?text=Halo%20Berkah%20Logam,%20saya%20ingin%20konsultasi%20pembuatan%20tralis/las." target="_blank" rel="noopener noreferrer"
+                       class="inline-flex items-center gap-2 bg-gradient-to-r from-gold-400 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-dark-950 font-bold text-xs sm:text-sm px-3.5 sm:px-5 py-2.5 rounded-xl shadow-lg shadow-gold-500/20 transition-all active:scale-95">
+                        <i data-lucide="phone-call" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">0821-7990-5372</span>
+                        <span class="sm:hidden">Hubungi</span>
+                    </a>
+                    <button id="mobile-menu-btn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-dark-800 border border-zinc-700 text-zinc-200 hover:text-gold-400">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menu Navigasi Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-dark-900 border-b border-zinc-800 px-4 pt-2 pb-5 space-y-2">
+            <a href="#beranda" class="mobile-link block px-4 py-2.5 rounded-xl text-zinc-200 hover:bg-dark-800 hover:text-gold-400 font-medium">Beranda</a>
+            <a href="#layanan" class="mobile-link block px-4 py-2.5 rounded-xl text-zinc-200 hover:bg-dark-800 hover:text-gold-400 font-medium">Melayani Pembuatan</a>
+            <a href="#portofolio" class="mobile-link block px-4 py-2.5 rounded-xl text-zinc-200 hover:bg-dark-800 hover:text-gold-400 font-medium">Galeri Hasil Kerja</a>
+            <a href="#keunggulan" class="mobile-link block px-4 py-2.5 rounded-xl text-zinc-200 hover:bg-dark-800 hover:text-gold-400 font-medium">Keunggulan Kami</a>
+            <a href="#konsultasi" class="mobile-link block px-4 py-2.5 rounded-xl text-zinc-200 hover:bg-dark-800 hover:text-gold-400 font-medium">Hitung Estimasi & Konsultasi</a>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section id="beranda" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+        <!-- Latar Belakang Dekoratif -->
+        <div class="absolute inset-0 pointer-events-none">
+            <div class="absolute -top-24 -left-24 w-96 h-96 bg-gold-500/10 rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 -right-24 w-96 h-96 bg-amber-600/10 rounded-full blur-3xl"></div>
+            <div class="absolute inset-0 bg-[radial-gradient(#27272a_1px,transparent_1px)] [background-size:24px_24px] opacity-30"></div>
+        </div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+                <!-- Kolom Kiri: Copywriting Poster -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold-500/10 border border-gold-500/30 text-gold-400 text-xs sm:text-sm font-semibold">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Solusi Terbaik Untuk Hunian & Bangunan Anda</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight leading-[1.1]">
+                        <span class="block text-white">BERKAH</span>
+                        <span class="block bg-gradient-to-r from-gold-300 via-gold-500 to-amber-500 bg-clip-text text-transparent">LOGAM</span>
+                    </h1>
+
+                    <p class="text-lg sm:text-xl font-bold text-zinc-200">
+                        Bengkel Las & Spesialis Tralis Besi Berkualitas
+                    </p>
+
+                    <p class="text-sm sm:text-base text-zinc-400 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Wujudkan hunian dan tempat usaha yang <span class="text-gold-400 font-semibold">Kuat, Aman, dan Elegan!</span> Kami melayani pembuatan tralis besi, pintu lipat ruko, plafon PVC, rolling door, stainless steel, hingga rangka baja ringan dengan pengerjaan rapi dan tepat waktu.
+                    </p>
+
+                    <!-- Tombol Aksi Utama -->
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                        <a href="https://wa.me/6282179905372?text=Halo%20Berkah%20Logam,%20saya%20tertarik%20untuk%20konsultasi%20pemesanan%20jasa%20las%20/%20tralis." target="_blank" rel="noopener noreferrer"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-bold px-6 py-4 rounded-2xl shadow-xl shadow-emerald-600/20 transition-all active:scale-95">
+                            <i data-lucide="message-circle" class="w-5 h-5"></i>
+                            <span>Hubungi Sekarang (WA)</span>
+                        </a>
+                        <a href="#portofolio"
+                           class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-dark-800 hover:bg-dark-700 border border-zinc-700 hover:border-gold-500/50 text-white font-semibold px-6 py-4 rounded-2xl transition-all">
+                            <i data-lucide="images" class="w-5 h-5 text-gold-400"></i>
+                            <span>Lihat Hasil Kerja Kami</span>
+                        </a>
+                    </div>
+
+                    <!-- Highlight Keunggulan Singkat -->
+                    <div class="grid grid-cols-3 gap-3 pt-4 border-t border-zinc-800/80 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="text-gold-400 font-extrabold text-base sm:text-lg">100%</p>
+                            <p class="text-xs text-zinc-400">Material Pilihan</p>
+                        </div>
+                        <div>
+                            <p class="text-gold-400 font-extrabold text-base sm:text-lg">Rapi & Presisi</p>
+                            <p class="text-xs text-zinc-400">Tenaga Ahli Las</p>
+                        </div>
+                        <div>
+                            <p class="text-gold-400 font-extrabold text-base sm:text-lg">Gratis</p>
+                            <p class="text-xs text-zinc-400">Konsultasi & Ukur</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Kanan: Showcase Hasil Kerja Unggulan -->
+                <div class="lg:col-span-5">
+                    <div class="relative rounded-3xl p-2 bg-gradient-to-b from-gold-500/40 via-zinc-800 to-dark-900 shadow-2xl">
+                        <div class="relative rounded-2xl overflow-hidden bg-dark-900 aspect-[4/3]">
+                            <img src="file_00000000f0008211acf040afc1ed7701_2.png"
+                                 onerror="this.onerror=null;this.src='https://placehold.co/800x600/18181b/eab308?text=Pintu+Besi+Lipat+Berkah+Logam';"
+                                 alt="Hasil Kerja Pintu Besi Lipat Berkah Logam"
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-dark-950/30 to-transparent"></div>
+                            <div class="absolute top-4 right-4 bg-dark-950/85 backdrop-blur-md border border-gold-500/40 px-3.5 py-1.5 rounded-xl">
+                                <span class="text-gold-400 font-extrabold text-xs sm:text-sm">Kuat, Aman dan Elegan!</span>
+                            </div>
+                            <div class="absolute bottom-4 left-4 right-4 bg-dark-900/90 backdrop-blur-md border border-zinc-800 p-4 rounded-2xl flex items-center justify-between gap-3">
+                                <div>
+                                    <p class="text-xs text-gold-400 font-semibold">Hasil Kerja Asli</p>
+                                    <p class="text-sm sm:text-base font-bold text-white">Pintu Lipat Besi Minimalis Aksen Emas</p>
+                                </div>
+                                <a href="#portofolio" class="p-2.5 rounded-xl bg-gold-500 text-dark-950 hover:bg-gold-400 transition-colors shrink-0" aria-label="Lihat Galeri">
+                                    <i data-lucide="arrow-up-right" class="w-5 h-5"></i>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN 1: MELAYANI PEMBUATAN (6 POIN DARI POSTER) -->
+    <section id="layanan" class="py-16 sm:py-24 bg-dark-900/60 border-y border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
+                <span class="inline-block px-4 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider">
+                    Melayani Pembuatan
+                </span>
+                <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+                    Layanan Bengkel Las & Konstruksi Ringan
+                </h2>
+                <p class="text-sm sm:text-base text-zinc-400">
+                    Mengerjakan berbagai kebutuhan konstruksi besi, aluminium, baja ringan, dan plafon untuk rumah tinggal, ruko, maupun gudang.
+                </p>
+            </div>
+
+            <!-- Grid 6 Layanan Utama -->
+            <div id="services-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dirender otomatis via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN 2: GALERI HASIL KERJA (PORTOFOLIO INTERAKTIF) -->
+    <section id="portofolio" class="py-16 sm:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+                <div class="space-y-3">
+                    <span class="inline-block px-4 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider">
+                        Portofolio Asli
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white">
+                        Galeri Hasil Kerja Kami
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-400 max-w-xl">
+                        Lihat bukti kerapian dan kekuatan hasil las serta pemasangan dari tim Berkah Logam. Anda dapat menghapus atau menambah foto baru langsung dari HP.
+                    </p>
+                </div>
+
+                <!-- Tombol Kelola & Tambah Hasil Kerja -->
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <button id="toggle-manage-btn"
+                            class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-dark-800 hover:bg-dark-700 border border-zinc-700 text-zinc-200 font-semibold text-xs sm:text-sm transition-all">
+                        <i data-lucide="sliders-horizontal" class="w-4 h-4 text-gold-400"></i>
+                        <span id="manage-btn-label">Atur / Hapus Foto</span>
+                    </button>
+                    <button id="open-add-project-btn"
+                            class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-gradient-to-r from-gold-400 to-gold-600 hover:from-gold-300 hover:to-gold-500 text-dark-950 font-bold text-xs sm:text-sm shadow-lg shadow-gold-500/20 transition-all">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        <span>Tambah Foto Hasil Kerja</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Bar Aksi Khusus Mode Kelola (Muncul saat tombol Atur / Hapus Foto aktif) -->
+            <div id="manage-toolbar" class="hidden mb-6 p-4 rounded-2xl bg-dark-900 border border-gold-500/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm text-zinc-200">
+                    <i data-lucide="info" class="w-5 h-5 text-gold-400 shrink-0"></i>
+                    <span><strong>Mode Kelola Aktif:</strong> Ketuk ikon <span class="text-amber-400 font-bold">Edit</span> untuk mengganti kategori/judul atau ikon <span class="text-rose-400 font-bold">Hapus</span> pada kartu di bawah.</span>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                    <button id="clear-all-projects-btn"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-rose-600/20 hover:bg-rose-600 text-rose-400 hover:text-white border border-rose-500/40 text-xs font-bold transition-all">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        <span>Kosongkan Semua Galeri</span>
+                    </button>
+                    <button id="done-manage-btn"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition-all">
+                        <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                        <span>Selesai</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Filter Kategori -->
+            <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8 no-scrollbar" id="portfolio-filters">
+                <button data-filter="Semua" class="filter-btn active px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap bg-gold-500 text-dark-950 transition-all">
+                    Semua Proyek
+                </button>
+                <button data-filter="Tralis Besi" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-dark-800 text-zinc-300 hover:text-white border border-zinc-700 transition-all">
+                    Tralis Besi
+                </button>
+                <button data-filter="Plavon PVC" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-dark-800 text-zinc-300 hover:text-white border border-zinc-700 transition-all">
+                    Plavon PVC
+                </button>
+                <button data-filter="Rolling Door" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-dark-800 text-zinc-300 hover:text-white border border-zinc-700 transition-all">
+                    Rolling Door
+                </button>
+                <button data-filter="Stainless Steel" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-dark-800 text-zinc-300 hover:text-white border border-zinc-700 transition-all">
+                    Stainless Steel
+                </button>
+                <button data-filter="Baja Ringan" class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-dark-800 text-zinc-300 hover:text-white border border-zinc-700 transition-all">
+                    Baja Ringan
+                </button>
+                <button data-filter="Dll." class="filter-btn px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-dark-800 text-zinc-300 hover:text-white border border-zinc-700 transition-all">
+                    Dll. (Las Custom)
+                </button>
+            </div>
+
+            <!-- Grid Kartu Portofolio -->
+            <div id="portfolio-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Kartu proyek dirender via JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN 3: KEUNGGULAN KAMI (5 POIN UTAMA SESUAI POSTER) -->
+    <section id="keunggulan" class="py-16 sm:py-24 bg-gradient-to-b from-dark-900 to-dark-950 border-t border-zinc-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5 space-y-4">
+                    <span class="inline-block px-4 py-1 rounded-full bg-gold-500/15 border border-gold-500/30 text-gold-400 text-xs font-bold uppercase tracking-wider">
+                        Keunggulan Kami
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+                        Mengapa Mempercayakan Bangunan Anda Kepada <span class="text-gold-400">Berkah Logam?</span>
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-400 leading-relaxed">
+                        Kami berkomitmen memberikan hasil terbaik pada setiap sambungan las, ketebalan bahan, dan ketepatan waktu pemasangan demi keamanan serta estetika hunian Anda.
+                    </p>
+                    <div class="p-5 rounded-2xl bg-dark-800/80 border border-gold-500/30 flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-xl bg-gold-500/20 text-gold-400 flex items-center justify-center shrink-0">
+                            <i data-lucide="handshake" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-white font-bold text-sm sm:text-base">Kami Siap Melayani Dengan Sepenuh Hati</p>
+                            <p class="text-xs text-zinc-400">Survei lokasi & konsultasi desain tanpa ribet</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 Poin Keunggulan dari Poster -->
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+                    <!-- Poin 1 -->
+                    <div class="p-5 rounded-2xl bg-dark-900 border border-zinc-800 hover:border-gold-500/40 transition-colors flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-gold-500 text-dark-950 flex items-center justify-center shrink-0 shadow-md shadow-gold-500/20">
+                            <i data-lucide="shield-check" class="w-6 h-6 stroke-[2.2]"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">Kuat & Tahan Lama</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Menggunakan besi SNI, stainless, dan baja ringan berkualitas tinggi anti keropos.</p>
+                        </div>
+                    </div>
+
+                    <!-- Poin 2 -->
+                    <div class="p-5 rounded-2xl bg-dark-900 border border-zinc-800 hover:border-gold-500/40 transition-colors flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-gold-500 text-dark-950 flex items-center justify-center shrink-0 shadow-md shadow-gold-500/20">
+                            <i data-lucide="gem" class="w-6 h-6 stroke-[2.2]"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">Desain Modern & Elegan</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Pilihan motif minimalis modern hingga klasik mewah dengan ornamen aksen emas.</p>
+                        </div>
+                    </div>
+
+                    <!-- Poin 3 -->
+                    <div class="p-5 rounded-2xl bg-dark-900 border border-zinc-800 hover:border-gold-500/40 transition-colors flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-gold-500 text-dark-950 flex items-center justify-center shrink-0 shadow-md shadow-gold-500/20">
+                            <i data-lucide="badge-dollar-sign" class="w-6 h-6 stroke-[2.2]"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">Harga Bersaing</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Penawaran harga transparan dan fleksibel menyesuaikan anggaran serta spesifikasi Anda.</p>
+                        </div>
+                    </div>
+
+                    <!-- Poin 4 -->
+                    <div class="p-5 rounded-2xl bg-dark-900 border border-zinc-800 hover:border-gold-500/40 transition-colors flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-gold-500 text-dark-950 flex items-center justify-center shrink-0 shadow-md shadow-gold-500/20">
+                            <i data-lucide="settings" class="w-6 h-6 stroke-[2.2]"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">Pengerjaan Rapi & Profesional</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Dikerjakan oleh tukang las berpengalaman dengan dempul halus dan pengecatan merata.</p>
+                        </div>
+                    </div>
+
+                    <!-- Poin 5 -->
+                    <div class="sm:col-span-2 p-5 rounded-2xl bg-dark-900 border border-zinc-800 hover:border-gold-500/40 transition-colors flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-gold-500 text-dark-950 flex items-center justify-center shrink-0 shadow-md shadow-gold-500/20">
+                            <i data-lucide="clock" class="w-6 h-6 stroke-[2.2]"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-white text-base">Tepat Waktu</h3>
+                            <p class="text-xs sm:text-sm text-zinc-400 mt-1">Komitmen jadwal produksi dan pemasangan sesuai kesepakatan agar renovasi atau pembangunan Anda berjalan lancar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BAGIAN 4: FORM KONSULTASI & ESTIMASI CEPAT KE WHATSAPP -->
+    <section id="konsultasi" class="py-16 sm:py-24">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-gradient-to-br from-dark-900 via-dark-900 to-dark-800 border border-gold-500/30 p-6 sm:p-10 lg:p-12 shadow-2xl">
+                <div class="grid lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-5 space-y-4">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-gold-500 text-dark-950 text-xs font-extrabold uppercase">
+                            Hubungi Sekarang!
+                        </span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-white">
+                            Konsultasi & Tanya Harga Cepat via WhatsApp
+                        </h2>
+                        <p class="text-sm text-zinc-400 leading-relaxed">
+                            Isi jenis pekerjaan dan perkiraan ukuran di samping, lalu klik kirim. Pesan akan otomatis terformat rapi dan langsung terhubung ke WhatsApp resmi kami.
+                        </p>
+                        <div class="pt-2 space-y-3">
+                            <div class="flex items-center gap-3 text-zinc-200">
+                                <div class="w-10 h-10 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone" class="w-5 h-5"></i>
+                                </div>
+                                <div>
+                                    <p class="text-xs text-zinc-400">WhatsApp / Telepon</p>
+                                    <p class="text-lg font-black text-white tracking-wide">082179905372</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="wa-order-form" class="lg:col-span-7 space-y-4 bg-dark-950/70 p-5 sm:p-6 rounded-2xl border border-zinc-800">
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cust-name" class="block text-xs font-semibold text-zinc-300 mb-1.5">Nama Anda *</label>
+                                <input type="text" id="cust-name" required placeholder="Contoh: Bapak Budi"
+                                       class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                            </div>
+                            <div>
+                                <label for="cust-service" class="block text-xs font-semibold text-zinc-300 mb-1.5">Jenis Layanan *</label>
+                                <select id="cust-service"
+                                        class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                                    <option value="Tralis Besi / Pagar / Pintu Lipat">Tralis Besi / Pagar / Pintu Lipat</option>
+                                    <option value="Plavon PVC">Plavon PVC</option>
+                                    <option value="Rolling Door / Folding Gate">Rolling Door / Folding Gate</option>
+                                    <option value="Stainless Steel">Stainless Steel</option>
+                                    <option value="Baja Ringan">Baja Ringan</option>
+                                    <option value="Pekerjaan Las Custom Lainnya">Pekerjaan Las Custom Lainnya</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label for="cust-size" class="block text-xs font-semibold text-zinc-300 mb-1.5">Perkiraan Ukuran / Jumlah (Opsional)</label>
+                                <input type="text" id="cust-size" placeholder="Contoh: Lebar 3m x Tinggi 2.5m"
+                                       class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                            </div>
+                            <div>
+                                <label for="cust-location" class="block text-xs font-semibold text-zinc-300 mb-1.5">Lokasi Pemasangan</label>
+                                <input type="text" id="cust-location" placeholder="Contoh: Way Kanan / Sekitarnya"
+                                       class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-gold-500">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="cust-notes" class="block text-xs font-semibold text-zinc-300 mb-1.5">Catatan Model / Warna</label>
+                            <textarea id="cust-notes" rows="2" placeholder="Contoh: Pintu lipat besi warna abu-abu aksen emas atau model minimalis..."
+                                      class="w-full px-4 py-3 rounded-xl bg-dark-900 border border-zinc-700 text-white text-sm focus:outline-none focus:border-gold-500"></textarea>
+                        </div>
+
+                        <button type="submit"
+                                class="w-full inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-emerald-500 to-green-600 hover:from-emerald-400 hover:to-green-500 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-600/20 transition-all active:scale-[0.99]">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>Kirim Konsultasi ke WhatsApp</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (SESUAI SLOGAN BAWAH POSTER) -->
+    <footer class="bg-dark-900 border-t border-zinc-800 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gold-500 text-dark-950 flex items-center justify-center">
+                        <i data-lucide="home" class="w-5 h-5 stroke-[2.5]"></i>
+                    </div>
+                    <div>
+                        <p class="font-extrabold text-white text-base">Berkah Logam</p>
+                        <p class="text-xs text-zinc-400">Bengkel Las & Spesialis Tralis Besi Berkualitas</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2 text-gold-400 font-bold text-sm sm:text-base">
+                    <i data-lucide="handshake" class="w-5 h-5"></i>
+                    <span>Bangun Lebih Aman, Hidup Lebih Nyaman</span>
+                </div>
+
+                <div class="text-xs text-zinc-500">
+                    &copy; <span id="year-now"></span> Berkah Logam. WhatsApp: <a href="https://wa.me/6282179905372" target="_blank" rel="noopener noreferrer" class="text-gold-400 hover:underline">082179905372</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- FLOATING WHATSAPP BUTTON -->
+    <a href="https://wa.me/6282179905372?text=Halo%20Berkah%20Logam,%20saya%20ingin%20bertanya%20tentang%20jasa%20las%20/%20pembuatan%20tralis."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Chat WhatsApp Berkah Logam"
+       class="fixed bottom-4 left-4 sm:left-auto sm:right-5 sm:bottom-5 z-40 flex items-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-bold px-3.5 py-3 sm:px-4 sm:py-3.5 rounded-full shadow-2xl shadow-emerald-600/40 transition-transform hover:scale-105 active:scale-95">
+        <i data-lucide="message-circle" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        <span class="text-xs sm:text-sm">Chat WA</span>
+    </a>
+
+    <!-- MODAL DETAIL PROYEK (LIGHTBOX) -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-dark-900 border border-zinc-700 rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl animate-fadeIn">
+            <div class="relative aspect-video bg-dark-950">
+                <img id="modal-img" src="" alt="Detail Proyek" class="w-full h-full object-cover">
+                <button id="close-project-modal" aria-label="Tutup Modal"
+                        class="absolute top-4 right-4 w-10 h-10 rounded-full bg-dark-950/80 text-white hover:text-gold-400 flex items-center justify-center border border-zinc-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+                <span id="modal-category" class="absolute bottom-4 left-4 px-3 py-1 rounded-lg bg-gold-500 text-dark-950 text-xs font-extrabold"></span>
+            </div>
+            <div class="p-6 space-y-4">
+                <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-white"></h3>
+                <p id="modal-desc" class="text-sm text-zinc-300 leading-relaxed"></p>
+                <div class="grid grid-cols-2 gap-3 p-3.5 rounded-2xl bg-dark-950 border border-zinc-800 text-xs">
+                    <div>
+                        <span class="text-zinc-500 block">Spesifikasi Bahan:</span>
+                        <span id="modal-spec" class="text-zinc-200 font-semibold"></span>
+                    </div>
+                    <div>
+                        <span class="text-zinc-500 block">Finishing & Warna:</span>
+                        <span id="modal-finish" class="text-zinc-200 font-semibold"></span>
+                    </div>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <a id="modal-wa-link" href="#" target="_blank" rel="noopener noreferrer"
+                       class="flex-1 inline-flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-white font-bold py-3.5 px-5 rounded-xl transition-colors">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span>Pesan Model Seperti Ini</span>
+                    </a>
+                    <button id="close-project-modal-btn" class="px-5 py-3.5 rounded-xl bg-dark-800 hover:bg-dark-700 text-zinc-300 font-semibold text-sm">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL TAMBAH HASIL KERJA BARU (UNTUK PEMILIK USAHA) -->
+    <div id="add-project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-dark-900 border border-zinc-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <h3 class="text-lg font-extrabold text-white">Tambah Foto Hasil Kerja Baru</h3>
+                <button id="close-add-modal" class="p-2 rounded-lg text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="add-project-form" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Judul Proyek *</label>
+                    <input type="text" id="new-title" required placeholder="Contoh: Railing Balkon Stainless Steel"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-zinc-700 text-white text-sm focus:border-gold-500 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1">Kategori *</label>
+                        <select id="new-category" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-zinc-700 text-white text-sm focus:border-gold-500 focus:outline-none">
+                            <option value="Tralis Besi">Tralis Besi</option>
+                            <option value="Plavon PVC">Plavon PVC</option>
+                            <option value="Rolling Door">Rolling Door</option>
+                            <option value="Stainless Steel">Stainless Steel</option>
+                            <option value="Baja Ringan">Baja Ringan</option>
+                            <option value="Dll.">Dll. (Las Custom)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1">Spesifikasi Bahan</label>
+                        <input type="text" id="new-spec" placeholder="Besi Hollow / Stainless"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-zinc-700 text-white text-sm focus:border-gold-500 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Finishing & Warna</label>
+                    <input type="text" id="new-finish" placeholder="Cat Hitam Glossy / Anti Karat"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-zinc-700 text-white text-sm focus:border-gold-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Upload Foto dari HP / Galeri *</label>
+                    <input type="file" id="new-photo-file" accept="image/*" required
+                           class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-dark-950 hover:file:bg-gold-400">
+                    <div id="new-photo-preview-wrap" class="hidden mt-2 rounded-xl overflow-hidden border border-zinc-700 aspect-video bg-dark-950">
+                        <img id="new-photo-preview" src="" alt="Preview Foto" class="w-full h-full object-cover">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Deskripsi Singkat</label>
+                    <textarea id="new-desc" rows="2" placeholder="Hasil pengerjaan rapi, kuat, dan tahan karat..."
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-zinc-700 text-white text-sm focus:border-gold-500 focus:outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gold-500 hover:bg-gold-400 text-dark-950 font-bold py-3 rounded-xl text-sm transition-colors">
+                    Simpan ke Katalog Portofolio
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL EDIT PROYEK -->
+    <div id="edit-project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-dark-900 border border-zinc-700 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-5 max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between border-b border-zinc-800 pb-3">
+                <h3 class="text-lg font-extrabold text-white">Edit Data Hasil Kerja</h3>
+                <button id="close-edit-modal" class="p-2 rounded-lg text-zinc-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="edit-project-form" class="space-y-4">
+                <input type="hidden" id="edit-id">
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Judul Proyek *</label>
+                    <input type="text" id="edit-title" required
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-zinc-700 text-white text-sm focus:border-gold-500 focus:outline-none">
+                </div>
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1">Kategori *</label>
+                        <select id="edit-category" class="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-zinc-700 text-white text-sm focus:border-gold-500 focus:outline-none">
+                            <option value="Tralis Besi">Tralis Besi</option>
+                            <option value="Plavon PVC">Plavon PVC</option>
+                            <option value="Rolling Door">Rolling Door</option>
+                            <option value="Stainless Steel">Stainless Steel</option>
+                            <option value="Baja Ringan">Baja Ringan</option>
+                            <option value="Dll.">Dll. (Las Custom)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-zinc-300 mb-1">Spesifikasi Bahan</label>
+                        <input type="text" id="edit-spec"
+                               class="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-zinc-700 text-white text-sm focus:border-gold-500 focus:outline-none">
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Finishing & Warna</label>
+                    <input type="text" id="edit-finish"
+                           class="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-zinc-700 text-white text-sm focus:border-gold-500 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Ganti Foto (Opsional)</label>
+                    <input type="file" id="edit-photo-file" accept="image/*"
+                           class="w-full text-xs text-zinc-400 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-gold-500 file:text-dark-950 hover:file:bg-gold-400">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-zinc-300 mb-1">Deskripsi Singkat</label>
+                    <textarea id="edit-desc" rows="2"
+                              class="w-full px-3.5 py-2.5 rounded-xl bg-dark-950 border border-zinc-700 text-white text-sm focus:border-gold-500 focus:outline-none"></textarea>
+                </div>
+                <button type="submit" class="w-full bg-gold-500 hover:bg-gold-400 text-dark-950 font-bold py-3 rounded-xl text-sm transition-colors">
+                    Simpan Perubahan
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL KONFIRMASI HAPUS (PENGGANTI confirm()) -->
+    <div id="confirm-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-dark-900 border border-zinc-700 rounded-3xl max-w-sm w-full p-6 shadow-2xl space-y-5 text-center">
+            <div class="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto">
+                <i data-lucide="trash-2" class="w-6 h-6"></i>
+            </div>
+            <div class="space-y-1.5">
+                <h3 id="confirm-title" class="text-lg font-extrabold text-white">Hapus Foto Ini?</h3>
+                <p id="confirm-desc" class="text-xs sm:text-sm text-zinc-400">Item yang dihapus tidak dapat dikembalikan.</p>
+            </div>
+            <div class="flex items-center gap-3">
+                <button id="confirm-cancel-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-dark-800 hover:bg-dark-700 text-zinc-300 font-semibold text-xs sm:text-sm">
+                    Batal
+                </button>
+                <button id="confirm-ok-btn" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-xs sm:text-sm">
+                    Ya, Hapus
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Nomor WhatsApp Resmi Berkah Logam
+        const WA_NUMBER = "6282179905372";
+
+        // Data 6 Layanan Sesuai Poster
+        const servicesData = [
+            {
+                title: "Tralis Besi",
+                badge: "Best Seller",
+                icon: "shield",
+                desc: "Pembuatan tralis jendela, pintu lipat ruko, pagar rumah minimalis hingga klasik mewah dengan ornamen aksen emas."
+            },
+            {
+                title: "Plavon PVC",
+                badge: "Anti Rayap",
+                icon: "layers",
+                desc: "Pemasangan plafon PVC modern dengan model drop ceiling, motif elegan, tahan air, dan tidak perlu pengecatan ulang."
+            },
+            {
+                title: "Rolling Door",
+                badge: "Kuat & Praktis",
+                icon: "warehouse",
+                desc: "Pintu rolling door dan folding gate untuk toko, ruko, serta garasi dengan rel halus dan sistem kunci pengaman ganda."
+            },
+            {
+                title: "Stainless Steel",
+                badge: "Anti Karat",
+                icon: "sparkles",
+                desc: "Railing tangga, pagar balkon teras, dan kanopi berbahan stainless steel mengkilap yang 100% tahan karat."
+            },
+            {
+                title: "Baja Ringan",
+                badge: "Presisi",
+                icon: "home",
+                desc: "Pemasangan rangka atap rumah, kanopi carport, dan gudang bentang lebar berbahan baja ringan SNI kokoh."
+            },
+            {
+                title: "Dll.",
+                badge: "Custom Las",
+                icon: "wrench",
+                desc: "Menerima berbagai pesanan las besi custom seperti tangga putar, menara tandon air, rak besi, dan perbaikan las."
+            }
+        ];
+
+        // Data Portofolio Awal (6 Hasil Kerja Asli)
+        const defaultProjects = [
+            {
+                id: 101,
+                title: "Pintu Lipat Besi Minimalis Abu-abu Aksen Emas",
+                category: "Tralis Besi",
+                spec: "Besi Hollow & Plat Tekuk Tebal",
+                finish: "Cat Duco Abu-abu + Ornamen Wajik Emas",
+                desc: "Pintu lipat besi ruko dan garasi dengan bukaan lebar, presisi tinggi, engsel berat, dan sentuhan ornamen emas elegan.",
+                image: "file_00000000f0008211acf040afc1ed7701_2.png"
+            },
+            {
+                id: 102,
+                title: "Pintu Besi Ornamen Klasik Hitam Glossy & Emas",
+                category: "Tralis Besi",
+                spec: "Besi Hollow & Ornamen Cor Pilihan",
+                finish: "Cat Hitam Glossy + Aksen Gold",
+                desc: "Pintu tralis besi pengaman dengan perpaduan warna hitam mengkilap dan ornamen emas mewah yang kokoh serta artistik.",
+                image: "file_00000000a91c821199ec47a4e93dbd34.png"
+            },
+            {
+                id: 103,
+                title: "Railing Balkon / Teras Stainless Steel Aksen Bola Biru",
+                category: "Stainless Steel",
+                spec: "Pipa Stainless Steel Anti Karat",
+                finish: "Mirror Polish + Aksesoris Bola Biru",
+                desc: "Pemasangan pagar pembatas teras dan balkon berbahan stainless steel mengkilap yang tahan cuaca dan bebas perawatan.",
+                image: "file_00000000a1588211a5a9d4235c7108ae.png"
+            },
+            {
+                id: 104,
+                title: "Kanopi Rangka Baja Ringan Bentang Lebar",
+                category: "Baja Ringan",
+                spec: "Kanal C & Reng Baja Ringan SNI",
+                finish: "Struktur Rangka Ganda + Atap Spandek",
+                desc: "Konstruksi kanopi carport dan area parkir luas menggunakan rangka kuda-kuda baja ringan yang kokoh dan rapi.",
+                image: "file_000000004f688208a789eadc2b6f9d76.png"
+            },
+            {
+                id: 105,
+                title: "Pintu Harmonika / Folding Gate Biru Ruko",
+                category: "Rolling Door",
+                spec: "Plat Daun Tebal & Besi Silangan Kuat",
+                finish: "Cat Biru Metalik Anti Karat",
+                desc: "Pemasangan pintu folding gate untuk keamanan maksimal ruko dan tempat usaha dengan tarikan ringan serta awet.",
+                image: "IMG-20261216-WA0017.jpg"
+            },
+            {
+                id: 106,
+                title: "Plavon PVC Drop Ceiling Motif Garis Hitam & Putih",
+                category: "Plavon PVC",
+                spec: "Papan PVC Premium & Rangka Hollow",
+                finish: "Motif Serat Hitam-Putih + Lampu Downlight LED",
+                desc: "Pemasangan plafon PVC model bertingkat (drop ceiling) yang modern, anti rayap, anti bocor, dan tampak mewah.",
+                image: "IMG-20261216-WA0015.jpg"
+            }
+        ];
+
+        // Ambil data portofolio dari localStorage atau gunakan data asli terbaru (versi v3)
+        const STORAGE_KEY = 'berkah_logam_projects_v3';
+        let projects = [];
+        let isManageMode = false;
+        let currentFilter = 'Semua';
+        let pendingConfirmAction = null;
+
+        try {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            projects = saved !== null ? JSON.parse(saved) : [...defaultProjects];
+        } catch (e) {
+            projects = [...defaultProjects];
+        }
+
+        // Simpan ke localStorage dengan aman
+        function saveProjectsToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(projects));
+                return true;
+            } catch (err) {
+                showToast('Penyimpanan penuh, hapus sebagian foto lama terlebih dahulu.');
+                return false;
+            }
+        }
+
+        // Kompresi otomatis gambar unggahan agar hemat kapasitas localStorage HP
+        function compressImageFile(file, maxWidth = 900, quality = 0.8) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = event.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Buka Modal Konfirmasi Custom
+        function openConfirmDialog(title, desc, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-desc').textContent = desc;
+            pendingConfirmAction = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeConfirmDialog() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingConfirmAction = null;
+        }
+
+        // Aktifkan / Nonaktifkan Mode Kelola Galeri
+        function setManageMode(active) {
+            isManageMode = active;
+            const toolbar = document.getElementById('manage-toolbar');
+            const label = document.getElementById('manage-btn-label');
+            const btn = document.getElementById('toggle-manage-btn');
+
+            if (isManageMode) {
+                toolbar.classList.remove('hidden');
+                label.textContent = 'Mode Kelola Aktif';
+                btn.classList.add('border-gold-500', 'bg-gold-500/15', 'text-gold-400');
+            } else {
+                toolbar.classList.add('hidden');
+                label.textContent = 'Atur / Hapus Foto';
+                btn.classList.remove('border-gold-500', 'bg-gold-500/15', 'text-gold-400');
+            }
+            renderPortfolio(currentFilter);
+        }
+
+        // SVG Fallback Cerdas jika foto lokal belum diunggah di HP
+        function getFallbackImageUrl(title, category) {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+                <rect width="800" height="600" fill="#141417"/>
+                <rect x="24" y="24" width="752" height="552" rx="24" fill="none" stroke="#D4AF37" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="10 8"/>
+                <circle cx="400" cy="235" r="46" fill="#EAB308" fill-opacity="0.15"/>
+                <text x="400" y="245" font-family="sans-serif" font-size="28" font-weight="bold" fill="#FACC15" text-anchor="middle">BL</text>
+                <text x="400" y="320" font-family="sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">${category}</text>
+                <text x="400" y="352" font-family="sans-serif" font-size="14" fill="#A1A1AA" text-anchor="middle">Ketuk "Tambah Foto Hasil Kerja" untuk memasang foto asli</text>
+            </svg>`;
+            return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+        }
+
+        // Fungsi Toast Notifikasi
+        function showToast(message) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'bg-dark-900 border border-gold-500 text-white px-4 py-3 rounded-xl shadow-2xl text-xs sm:text-sm font-semibold flex items-center gap-2 pointer-events-auto transition-all';
+            toast.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-gold-400 shrink-0"></i><span>${message}</span>`;
+            container.appendChild(toast);
+            lucide.createIcons();
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3200);
+        }
+
+        // Render Kartu Layanan
+        function renderServices() {
+            const grid = document.getElementById('services-grid');
+            grid.innerHTML = servicesData.map(item => {
+                const waText = encodeURIComponent(`Halo Berkah Logam, saya ingin bertanya tentang pembuatan *${item.title}*. Mohon info harga dan detailnya.`);
+                return `
+                    <div class="group p-6 rounded-3xl bg-dark-950 border border-zinc-800 hover:border-gold-500/50 transition-all flex flex-col justify-between gap-5 shadow-lg">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-gold-400 to-gold-600 text-dark-950 flex items-center justify-center shadow-md shadow-gold-500/20 group-hover:scale-105 transition-transform">
+                                    <i data-lucide="${item.icon}" class="w-6 h-6 stroke-[2.2]"></i>
+                                </div>
+                                <span class="px-3 py-1 rounded-full bg-dark-800 border border-zinc-700 text-gold-400 text-[11px] font-bold">
+                                    ${item.badge}
+                                </span>
+                            </div>
+                            <div>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-white group-hover:text-gold-400 transition-colors">${item.title}</h3>
+                                <p class="text-xs sm:text-sm text-zinc-400 mt-2 leading-relaxed">${item.desc}</p>
+                            </div>
+                        </div>
+                        <a href="https://wa.me/${WA_NUMBER}?text=${waText}" target="_blank" rel="noopener noreferrer"
+                           class="inline-flex items-center justify-between w-full px-4 py-3 rounded-xl bg-dark-900 hover:bg-gold-500 text-zinc-200 hover:text-dark-950 font-bold text-xs sm:text-sm border border-zinc-800 hover:border-gold-500 transition-all">
+                            <span>Tanya Harga ${item.title}</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Render Galeri Portofolio
+        function renderPortfolio(filterCategory = 'Semua') {
+            currentFilter = filterCategory;
+            const grid = document.getElementById('portfolio-grid');
+            const filtered = filterCategory === 'Semua'
+                ? projects
+                : projects.filter(p => p.category === filterCategory);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-14 px-4 rounded-3xl bg-dark-900/60 border border-dashed border-zinc-700 space-y-3">
+                        <p class="text-zinc-300 font-bold text-base">Belum ada foto hasil kerja pada kategori ini.</p>
+                        <p class="text-xs sm:text-sm text-zinc-400">Ketuk tombol <span class="text-gold-400 font-semibold">"Tambah Foto Hasil Kerja"</span> di atas untuk mengunggah foto dari galeri HP Anda.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(project => {
+                const fallbackUri = getFallbackImageUrl(project.title, project.category);
+                return `
+                <div class="group rounded-3xl bg-dark-900 border ${isManageMode ? 'border-gold-500/60' : 'border-zinc-800 hover:border-gold-500/50'} overflow-hidden flex flex-col justify-between transition-all shadow-lg">
+                    <div>
+                        <div class="relative aspect-[4/3] bg-dark-950 overflow-hidden cursor-pointer" onclick="openProjectModal(${project.id})">
+                            <img src="${project.image}"
+                                 onerror="this.onerror=null;this.src='${fallbackUri}';"
+                                 alt="${project.title}"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-dark-950/90 via-transparent to-transparent"></div>
+                            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-dark-950/85 backdrop-blur-md border border-gold-500/40 text-gold-400 text-xs font-bold">
+                                ${project.category}
+                            </span>
+
+                            <!-- Tombol Edit & Hapus Cepat di Pojok Kanan Atas -->
+                            <div class="absolute top-3 right-3 flex items-center gap-1.5 z-10" onclick="event.stopPropagation()">
+                                <button onclick="openEditModal(${project.id})" title="Edit Proyek"
+                                        class="w-9 h-9 rounded-xl bg-dark-950/90 hover:bg-amber-500 text-amber-400 hover:text-dark-950 border border-amber-500/40 flex items-center justify-center shadow-lg transition-colors">
+                                    <i data-lucide="pencil" class="w-4 h-4"></i>
+                                </button>
+                                <button onclick="deleteProject(${project.id})" title="Hapus Proyek"
+                                        class="w-9 h-9 rounded-xl bg-dark-950/90 hover:bg-rose-600 text-rose-400 hover:text-white border border-rose-500/40 flex items-center justify-center shadow-lg transition-colors">
+                                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                                </button>
+                            </div>
+
+                            <div class="absolute bottom-3.5 right-3.5 w-9 h-9 rounded-full bg-gold-500 text-dark-950 flex items-center justify-center opacity-90 group-hover:scale-110 transition-transform">
+                                <i data-lucide="zoom-in" class="w-4 h-4"></i>
+                            </div>
+                        </div>
+                        <div class="p-5 space-y-2">
+                            <h3 class="text-base sm:text-lg font-extrabold text-white group-hover:text-gold-400 transition-colors cursor-pointer" onclick="openProjectModal(${project.id})">
+                                ${project.title}
+                            </h3>
+                            <p class="text-xs text-zinc-400 line-clamp-2 leading-relaxed">${project.desc}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2 flex items-center gap-2">
+                        <button onclick="openProjectModal(${project.id})"
+                                class="flex-1 py-2.5 px-3 rounded-xl bg-dark-800 hover:bg-dark-700 text-zinc-200 text-xs font-semibold border border-zinc-700 transition-colors">
+                            Lihat Detail
+                        </button>
+                        <a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent('Halo Berkah Logam, saya tertarik memesan model seperti di portofolio: *' + project.title + '*')}"
+                           target="_blank" rel="noopener noreferrer"
+                           class="py-2.5 px-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold inline-flex items-center gap-1.5 transition-colors">
+                            <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
+                            <span>Pesan</span>
+                        </a>
+                    </div>
+                </div>
+            `;
+            }).join('');
+            lucide.createIcons();
+        }
+
+        // Hapus Satu Proyek
+        window.deleteProject = function(id) {
+            const target = projects.find(p => p.id === id);
+            if (!target) return;
+            openConfirmDialog(
+                'Hapus Foto Hasil Kerja?',
+                `Yakin ingin menghapus "${target.title}" dari galeri portofolio?`,
+                () => {
+                    projects = projects.filter(p => p.id !== id);
+                    saveProjectsToStorage();
+                    renderPortfolio(currentFilter);
+                    showToast('Foto berhasil dihapus dari galeri.');
+                }
+            );
+        };
+
+        // Buka Modal Edit Proyek
+        window.openEditModal = function(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+            document.getElementById('edit-id').value = project.id;
+            document.getElementById('edit-title').value = project.title;
+            document.getElementById('edit-category').value = project.category;
+            document.getElementById('edit-spec').value = project.spec || '';
+            document.getElementById('edit-finish').value = project.finish || '';
+            document.getElementById('edit-desc').value = project.desc || '';
+            document.getElementById('edit-photo-file').value = '';
+
+            const modal = document.getElementById('edit-project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        // Buka Modal Detail Proyek
+        window.openProjectModal = function(id) {
+            const project = projects.find(p => p.id === id);
+            if (!project) return;
+
+            document.getElementById('modal-img').src = project.image;
+            document.getElementById('modal-category').textContent = project.category;
+            document.getElementById('modal-title').textContent = project.title;
+            document.getElementById('modal-desc').textContent = project.desc;
+            document.getElementById('modal-spec').textContent = project.spec || 'Standar Kualitas Berkah Logam';
+            document.getElementById('modal-finish').textContent = project.finish || 'Rapi & Tahan Lama';
+
+            const waMsg = encodeURIComponent(`Halo Berkah Logam, saya ingin memesan model seperti proyek: *${project.title}* (${project.category}). Mohon info estimasi harganya.`);
+            document.getElementById('modal-wa-link').href = `https://wa.me/${WA_NUMBER}?text=${waMsg}`;
+
+            const modal = document.getElementById('project-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        };
+
+        // Tutup Modal Detail Proyek
+        function closeProjectModal() {
+            const modal = document.getElementById('project-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // Event Listeners Setelah DOM Siap
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year-now').textContent = new Date().getFullYear();
+            renderServices();
+            renderPortfolio('Semua');
+            lucide.createIcons();
+
+            // Toggle Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            document.querySelectorAll('.mobile-link').forEach(link => {
+                link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+            });
+
+            // Filter Portofolio
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    document.querySelectorAll('.filter-btn').forEach(b => {
+                        b.classList.remove('bg-gold-500', 'text-dark-950', 'font-bold');
+                        b.classList.add('bg-dark-800', 'text-zinc-300', 'font-semibold');
+                    });
+                    btn.classList.remove('bg-dark-800', 'text-zinc-300', 'font-semibold');
+                    btn.classList.add('bg-gold-500', 'text-dark-950', 'font-bold');
+                    renderPortfolio(btn.dataset.filter);
+                });
+            });
+
+            // Tutup Modal Detail
+            document.getElementById('close-project-modal').addEventListener('click', closeProjectModal);
+            document.getElementById('close-project-modal-btn').addEventListener('click', closeProjectModal);
+            document.getElementById('project-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'project-modal') closeProjectModal();
+            });
+
+            // Modal Tambah Foto Proyek Baru
+            const addModal = document.getElementById('add-project-modal');
+            document.getElementById('open-add-project-btn').addEventListener('click', () => {
+                document.getElementById('new-photo-preview-wrap').classList.add('hidden');
+                addModal.classList.remove('hidden');
+                addModal.classList.add('flex');
+            });
+            document.getElementById('close-add-modal').addEventListener('click', () => {
+                addModal.classList.add('hidden');
+                addModal.classList.remove('flex');
+            });
+
+            // Toggle Mode Kelola / Hapus Foto
+            document.getElementById('toggle-manage-btn').addEventListener('click', () => {
+                setManageMode(!isManageMode);
+            });
+            document.getElementById('done-manage-btn').addEventListener('click', () => {
+                setManageMode(false);
+            });
+            document.getElementById('clear-all-projects-btn').addEventListener('click', () => {
+                openConfirmDialog(
+                    'Kosongkan Semua Galeri?',
+                    'Semua kartu foto yang ada saat ini akan dihapus agar Anda bisa mengunggah foto baru dari HP.',
+                    () => {
+                        projects = [];
+                        saveProjectsToStorage();
+                        renderPortfolio('Semua');
+                        showToast('Semua galeri berhasil dikosongkan.');
+                    }
+                );
+            });
+
+            // Konfirmasi Dialog Listeners
+            document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmDialog);
+            document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+                if (typeof pendingConfirmAction === 'function') {
+                    pendingConfirmAction();
+                }
+                closeConfirmDialog();
+            });
+
+            // Preview Foto Sebelum Disimpan
+            document.getElementById('new-photo-file').addEventListener('change', async (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                try {
+                    const compressed = await compressImageFile(file, 900, 0.8);
+                    document.getElementById('new-photo-preview').src = compressed;
+                    document.getElementById('new-photo-preview-wrap').classList.remove('hidden');
+                } catch (err) {
+                    showToast('Gagal memuat pratinjau foto.');
+                }
+            });
+
+            // Proses Simpan Foto Baru ke Portofolio (Dengan Kompresi Otomatis)
+            document.getElementById('add-project-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const fileInput = document.getElementById('new-photo-file');
+                const file = fileInput.files[0];
+                if (!file) return;
+
+                try {
+                    const compressedDataUrl = await compressImageFile(file, 900, 0.8);
+                    const newProject = {
+                        id: Date.now(),
+                        title: document.getElementById('new-title').value.trim(),
+                        category: document.getElementById('new-category').value,
+                        spec: document.getElementById('new-spec').value.trim() || 'Material Berkualitas SNI',
+                        finish: document.getElementById('new-finish').value.trim() || 'Finishing Rapi',
+                        desc: document.getElementById('new-desc').value.trim() || 'Hasil pengerjaan rapi dan profesional oleh Berkah Logam.',
+                        image: compressedDataUrl
+                    };
+
+                    projects.unshift(newProject);
+                    saveProjectsToStorage();
+
+                    renderPortfolio('Semua');
+                    e.target.reset();
+                    document.getElementById('new-photo-preview-wrap').classList.add('hidden');
+                    addModal.classList.add('hidden');
+                    addModal.classList.remove('flex');
+                    showToast('Foto hasil kerja berhasil ditambahkan ke katalog!');
+                } catch (err) {
+                    showToast('Terjadi kesalahan saat memproses foto.');
+                }
+            });
+
+            // Proses Edit Proyek (Ubah Kategori / Judul / Ganti Foto)
+            const editModal = document.getElementById('edit-project-modal');
+            document.getElementById('close-edit-modal').addEventListener('click', () => {
+                editModal.classList.add('hidden');
+                editModal.classList.remove('flex');
+            });
+
+            document.getElementById('edit-project-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const id = Number(document.getElementById('edit-id').value);
+                const idx = projects.findIndex(p => p.id === id);
+                if (idx === -1) return;
+
+                const fileInput = document.getElementById('edit-photo-file');
+                let updatedImage = projects[idx].image;
+                if (fileInput.files && fileInput.files[0]) {
+                    updatedImage = await compressImageFile(fileInput.files[0], 900, 0.8);
+                }
+
+                projects[idx] = {
+                    ...projects[idx],
+                    title: document.getElementById('edit-title').value.trim(),
+                    category: document.getElementById('edit-category').value,
+                    spec: document.getElementById('edit-spec').value.trim() || 'Material Berkualitas SNI',
+                    finish: document.getElementById('edit-finish').value.trim() || 'Finishing Rapi',
+                    desc: document.getElementById('edit-desc').value.trim() || 'Hasil pengerjaan rapi dan profesional oleh Berkah Logam.',
+                    image: updatedImage
+                };
+
+                saveProjectsToStorage();
+                renderPortfolio(currentFilter);
+                editModal.classList.add('hidden');
+                editModal.classList.remove('flex');
+                showToast('Perubahan proyek berhasil disimpan!');
+            });
+
+            // Form Konsultasi Cepat ke WhatsApp
+            document.getElementById('wa-order-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('cust-name').value.trim();
+                const service = document.getElementById('cust-service').value;
+                const size = document.getElementById('cust-size').value.trim() || '-';
+                const location = document.getElementById('cust-location').value.trim() || '-';
+                const notes = document.getElementById('cust-notes').value.trim() || '-';
+
+                const message = `Halo *BERKAH LOGAM*, saya ingin konsultasi / pesan jasa pembuatan:%0A%0A` +
+                                `• *Nama:* ${encodeURIComponent(name)}%0A` +
+                                `• *Layanan:* ${encodeURIComponent(service)}%0A` +
+                                `• *Perkiraan Ukuran:* ${encodeURIComponent(size)}%0A` +
+                                `• *Lokasi:* ${encodeURIComponent(location)}%0A` +
+                                `• *Catatan Model:* ${encodeURIComponent(notes)}%0A%0A` +
+                                `Mohon informasi estimasi biaya dan jadwal surveinya. Terima kasih.`;
+
+                window.open(`https://wa.me/${WA_NUMBER}?text=${message}`, '_blank', 'noopener,noreferrer');
+                showToast('Mengarahkan ke WhatsApp Berkah Logam...');
+            });
+        });
+    </script>
+</body>
+</html>
