@@ -162,7 +162,7 @@
                 <div class="lg:col-span-5">
                     <div class="relative rounded-3xl p-2 bg-gradient-to-b from-gold-500/40 via-zinc-800 to-dark-900 shadow-2xl">
                         <div class="relative rounded-2xl overflow-hidden bg-dark-900 aspect-[4/3]">
-                            <img src="file_00000000f0008211acf040afc1ed7701_2.png"
+                            <img src="file_00000000f0008211acf040afc1ed7701.png"
                                  onerror="this.onerror=null;this.src='https://placehold.co/800x600/18181b/eab308?text=Pintu+Besi+Lipat+Berkah+Logam';"
                                  alt="Hasil Kerja Pintu Besi Lipat Berkah Logam"
                                  class="w-full h-full object-cover">
@@ -708,7 +708,7 @@
             }
         ];
 
-        // Data Portofolio Awal (6 Hasil Kerja Asli)
+        // Data Portofolio Awal (6 Hasil Kerja Asli — Selaras dengan File di Repository)
         const defaultProjects = [
             {
                 id: 101,
@@ -717,7 +717,7 @@
                 spec: "Besi Hollow & Plat Tekuk Tebal",
                 finish: "Cat Duco Abu-abu + Ornamen Wajik Emas",
                 desc: "Pintu lipat besi ruko dan garasi dengan bukaan lebar, presisi tinggi, engsel berat, dan sentuhan ornamen emas elegan.",
-                image: "file_00000000f0008211acf040afc1ed7701_2.png"
+                image: "file_00000000f0008211acf040afc1ed7701.png"
             },
             {
                 id: 102,
@@ -726,7 +726,7 @@
                 spec: "Besi Hollow & Ornamen Cor Pilihan",
                 finish: "Cat Hitam Glossy + Aksen Gold",
                 desc: "Pintu tralis besi pengaman dengan perpaduan warna hitam mengkilap dan ornamen emas mewah yang kokoh serta artistik.",
-                image: "file_00000000a91c821199ec47a4e93dbd34.png"
+                image: "file_000000009f948211b16fb3dd10829dc7.png"
             },
             {
                 id: 103,
@@ -766,8 +766,8 @@
             }
         ];
 
-        // Ambil data portofolio dari localStorage atau gunakan data asli terbaru (versi v3)
-        const STORAGE_KEY = 'berkah_logam_projects_v3';
+        // Ambil data portofolio dari localStorage atau gunakan data asli terbaru (versi v4)
+        const STORAGE_KEY = 'berkah_logam_projects_v4';
         let projects = [];
         let isManageMode = false;
         let currentFilter = 'Semua';
@@ -856,7 +856,7 @@
             renderPortfolio(currentFilter);
         }
 
-        // SVG Fallback Cerdas jika foto lokal belum diunggah di HP
+        // SVG Fallback Cerdas jika foto lokal belum dimuat
         function getFallbackImageUrl(title, category) {
             const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
                 <rect width="800" height="600" fill="#141417"/>
@@ -864,7 +864,7 @@
                 <circle cx="400" cy="235" r="46" fill="#EAB308" fill-opacity="0.15"/>
                 <text x="400" y="245" font-family="sans-serif" font-size="28" font-weight="bold" fill="#FACC15" text-anchor="middle">BL</text>
                 <text x="400" y="320" font-family="sans-serif" font-size="20" font-weight="bold" fill="#FFFFFF" text-anchor="middle">${category}</text>
-                <text x="400" y="352" font-family="sans-serif" font-size="14" fill="#A1A1AA" text-anchor="middle">Ketuk "Tambah Foto Hasil Kerja" untuk memasang foto asli</text>
+                <text x="400" y="352" font-family="sans-serif" font-size="14" fill="#A1A1AA" text-anchor="middle">Berkah Logam — Galeri Hasil Kerja</text>
             </svg>`;
             return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
         }
